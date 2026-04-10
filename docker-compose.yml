@@ -1,0 +1,22 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3001"
+    environment:
+      - BEDROCK_MODEL_ID=${{BEDROCK_MODEL_ID:-anthropic.claude-3-haiku-20240307-v1:0}}
+      - AWS_REGION=${{AWS_REGION:-us-east-1}}
+      - AWS_ACCESS_KEY_ID=${{AWS_ACCESS_KEY_ID}}
+      - AWS_SECRET_ACCESS_KEY=${{AWS_SECRET_ACCESS_KEY}}
+      - AWS_SESSION_TOKEN=${{AWS_SESSION_TOKEN}}
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend

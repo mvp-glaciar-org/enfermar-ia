@@ -1,0 +1,29 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: enfermar-ia
+  title: enfermar-ia
+  description: enfermar-ia
+  annotations:
+    backstage.io/techdocs-ref: dir:.
+    github.com/project-slug: mvp-glaciar-org/enfermar-ia
+  tags:
+    - ai
+    - bedrock
+  links:
+    - url: https://enfermar-ia.backstage.glaciar.org
+      title: Service URL (docker-compose)
+      icon: web
+    - url: https://github.com/mvp-glaciar-org/enfermar-ia
+      title: GitHub Repository
+      icon: github
+    - url: https://console.aws.amazon.com/cloudwatch/home?region=us-east-1#logsV2:log-groups
+      title: CloudWatch Logs
+      icon: dashboard
+    - url: https://enfermar-ia.dev.backstage.glaciar.org
+      title: ECS Service URL (dev)
+      icon: cloud
+spec:
+  type: service
+  lifecycle: experimental
+  owner: group:default/guests
